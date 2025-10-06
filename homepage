@@ -1,0 +1,387 @@
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { 
+  Play, Zap, Target, Trophy, Users, BarChart3, 
+  Brain, Code, Palette, Gamepad2, Clock, Crown, Skull, 
+  ChevronRight, Sparkles, TrendingUp, Award, Star
+} from 'lucide-react';
+import { useUser } from '../contexts/UserContext';
+import { useTheme } from '../contexts/ThemeContext';
+
+const Homepage = () => {
+  const { stats } = useUser();
+  const { setTypingTheme } = useTheme();
+  const [activeTheme, setActiveTheme] = useState(null);
+
+  const themes = [
+    {
+      name: 'Cyberpunk',
+      description: 'Neon-lit coding paradise',
+      icon: Code,
+      color: 'from-green-400 to-cyan-400',
+      theme: 'cyberpunk',
+      accent: 'bg-cyan-500',
+    },
+    {
+      name: 'Retro',
+      description: 'Vintage arcade vibes',
+      icon: Gamepad2,
+      color: 'from-pink-400 to-orange-400',
+      theme: 'retro',
+      accent: 'bg-pink-500',
+    },
+    {
+      name: 'Calming',
+      description: 'Peaceful zen experience',
+      icon: Brain,
+      color: 'from-green-300 to-blue-300',
+      theme: 'calming',
+      accent: 'bg-blue-400',
+    },
+    {
+      name: 'Kids',
+      description: 'Fun and colorful',
+      icon: Palette,
+      color: 'from-purple-400 to-pink-400',
+      theme: 'kids',
+      accent: 'bg-purple-500',
+    },
+  ];
+
+  const quickActions = [
+    {
+      title: 'Smart Practice',
+      description: 'AI-recommended lessons based on your skill level',
+      icon: Brain,
+      color: 'bg-gradient-to-br from-blue-500 to-blue-600',
+      link: '/typing',
+      badge: 'Popular',
+    },
+    {
+      title: 'Zombie Typing',
+      description: 'Survive the zombie apocalypse with your typing skills',
+      icon: Skull,
+      color: 'bg-gradient-to-br from-red-500 to-red-600',
+      link: '/zombie-game.html',
+      external: true,
+      badge: 'New',
+    },
+    {
+      title: 'Custom Lessons',
+      description: 'Practice with your own text',
+      icon: Target,
+      color: 'bg-gradient-to-br from-green-500 to-green-600',
+      link: '/custom',
+    },
+    {
+      title: 'Leaderboards',
+      description: 'Compete with other typists',
+      icon: Crown,
+      color: 'bg-gradient-to-br from-yellow-500 to-orange-500',
+      link: '/leaderboard',
+      badge: 'Hot',
+    },
+  ];
+
+  const features = [
+    { icon: Zap, title: 'Real-time Feedback', desc: 'Instant feedback on speed, accuracy, and mistakes', color: 'blue' },
+    { icon: Target, title: 'Smart Practice', desc: 'AI-powered lessons adapting to your skill level', color: 'green' },
+    { icon: Trophy, title: 'Achievements', desc: 'Unlock badges as you progress', color: 'purple' },
+    { icon: Users, title: 'Leaderboards', desc: 'Compete globally with other typists', color: 'yellow' },
+    { icon: BarChart3, title: 'Progress Tracking', desc: 'Detailed analytics and improvement charts', color: 'orange' },
+    { icon: Clock, title: 'Flexible Sessions', desc: 'Timed, word count, or endless practice', color: 'red' },
+  ];
+
+  const handleThemeStart = (theme) => {
+    setTypingTheme(theme);
+  };
+
+  return (
+    <div className="min-h-screen overflow-hidden">
+      {/* Enhanced Hero Section */}
+      <section className="relative py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        {/* Animated Background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 dark:from-gray-900 dark:via-blue-900 dark:to-purple-900" />
+        <div className="absolute inset-0">
+          <div className="absolute top-20 left-10 w-72 h-72 bg-purple-300 dark:bg-purple-600 rounded-full mix-blend-multiply dark:mix-blend-soft-light filter blur-xl opacity-20 animate-blob" />
+          <div className="absolute top-40 right-10 w-72 h-72 bg-yellow-300 dark:bg-yellow-600 rounded-full mix-blend-multiply dark:mix-blend-soft-light filter blur-xl opacity-20 animate-blob animation-delay-2000" />
+          <div className="absolute -bottom-8 left-40 w-72 h-72 bg-pink-300 dark:bg-pink-600 rounded-full mix-blend-multiply dark:mix-blend-soft-light filter blur-xl opacity-20 animate-blob animation-delay-4000" />
+        </div>
+        
+        <div className="relative max-w-7xl mx-auto">
+          <div className="text-center">
+            {/* Floating Badge */}
+            <div className="inline-flex items-center space-x-2 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm px-4 py-2 rounded-full mb-8 shadow-lg border border-gray-200 dark:border-gray-700">
+              <Sparkles className="w-4 h-4 text-purple-500" />
+              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Join 10,000+ users improving daily</span>
+            </div>
+
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+              <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+                Master Your
+              </span>
+              <br />
+              <span className="text-gray-900 dark:text-white">Typing Speed</span>
+            </h1>
+            
+            <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
+              Transform your typing skills with our interactive, gamified learning platform. 
+              Track progress, earn achievements, and become a typing champion!
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+              <Link
+                to="/typing"
+                className="group flex items-center justify-center space-x-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-10 py-5 rounded-xl font-semibold hover:from-blue-700 hover:to-purple-700 transform hover:scale-105 hover:shadow-2xl transition-all duration-200 shadow-lg"
+              >
+                <Play className="w-6 h-6 group-hover:scale-110 transition-transform" />
+                <span>Start Typing Now</span>
+                <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <Link
+                to="/dashboard"
+                className="group flex items-center justify-center space-x-2 bg-white dark:bg-gray-800 text-gray-800 dark:text-white px-10 py-5 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transform hover:scale-105 hover:shadow-xl transition-all duration-200 shadow-lg border-2 border-gray-200 dark:border-gray-700"
+              >
+                <BarChart3 className="w-6 h-6 group-hover:scale-110 transition-transform" />
+                <span>View Progress</span>
+              </Link>
+            </div>
+
+            {/* Enhanced Stats Display */}
+            {stats.totalWords > 0 && (
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+                {[
+                  { label: 'Best WPM', value: stats.bestWpm, icon: TrendingUp, color: 'from-blue-500 to-purple-500' },
+                  { label: 'Accuracy', value: `${stats.totalAccuracy}%`, icon: Target, color: 'from-green-500 to-emerald-500' },
+                  { label: 'Level', value: stats.level, icon: Award, color: 'from-purple-500 to-pink-500' },
+                  { label: 'Achievements', value: stats.achievements.length, icon: Trophy, color: 'from-yellow-500 to-orange-500' },
+                ].map((stat, idx) => (
+                  <div key={idx} className="group bg-white/90 dark:bg-gray-800/90 backdrop-blur-md rounded-2xl p-6 text-center transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl border border-gray-200 dark:border-gray-700">
+                    <div className={`inline-flex items-center justify-center w-10 h-10 bg-gradient-to-r ${stat.color} rounded-xl mb-3`}>
+                      <stat.icon className="w-5 h-5 text-white" />
+                    </div>
+                    <div className={`text-3xl font-bold bg-gradient-to-r ${stat.color} bg-clip-text text-transparent`}>
+                      {stat.value}
+                    </div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400 font-medium mt-1">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Enhanced Quick Actions */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-gray-900">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+              Quick Access
+            </h2>
+            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+              Jump straight into your preferred typing practice mode
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {quickActions.map((action, idx) => (
+              action.external ? (
+                <a
+                  key={action.title}
+                  href={action.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg hover:shadow-2xl transform hover:scale-105 hover:-translate-y-1 transition-all duration-300 border border-gray-200 dark:border-gray-700 overflow-hidden"
+                  style={{ animationDelay: `${idx * 100}ms` }}
+                >
+                  {action.badge && (
+                    <div className="absolute top-4 right-4">
+                      <span className={`px-3 py-1 text-xs font-bold rounded-full ${
+                        action.badge === 'New' ? 'bg-red-500 text-white' :
+                        action.badge === 'Hot' ? 'bg-orange-500 text-white' :
+                        'bg-blue-500 text-white'
+                      }`}>
+                        {action.badge}
+                      </span>
+                    </div>
+                  )}
+                  <div className={`inline-flex items-center justify-center w-16 h-16 ${action.color} rounded-2xl mb-6 group-hover:scale-110 transition-transform shadow-lg`}>
+                    <action.icon className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="text-xl font-bold mb-3 text-gray-900 dark:text-white">
+                    {action.title}
+                  </h3>
+                  <p className="text-gray-600 dark:text-gray-300 mb-4">
+                    {action.description}
+                  </p>
+                  <div className="flex items-center text-blue-600 dark:text-blue-400 font-semibold group-hover:translate-x-2 transition-transform">
+                    <span>Get Started</span>
+                    <ChevronRight className="w-4 h-4 ml-1" />
+                  </div>
+                </a>
+              ) : (
+                <Link
+                  key={action.title}
+                  to={action.link}
+                  className="group relative bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg hover:shadow-2xl transform hover:scale-105 hover:-translate-y-1 transition-all duration-300 border border-gray-200 dark:border-gray-700 overflow-hidden"
+                  style={{ animationDelay: `${idx * 100}ms` }}
+                >
+                  {action.badge && (
+                    <div className="absolute top-4 right-4">
+                      <span className={`px-3 py-1 text-xs font-bold rounded-full ${
+                        action.badge === 'New' ? 'bg-red-500 text-white' :
+                        action.badge === 'Hot' ? 'bg-orange-500 text-white' :
+                        'bg-blue-500 text-white'
+                      }`}>
+                        {action.badge}
+                      </span>
+                    </div>
+                  )}
+                  <div className={`inline-flex items-center justify-center w-16 h-16 ${action.color} rounded-2xl mb-6 group-hover:scale-110 transition-transform shadow-lg`}>
+                    <action.icon className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="text-xl font-bold mb-3 text-gray-900 dark:text-white">
+                    {action.title}
+                  </h3>
+                  <p className="text-gray-600 dark:text-gray-300 mb-4">
+                    {action.description}
+                  </p>
+                  <div className="flex items-center text-blue-600 dark:text-blue-400 font-semibold group-hover:translate-x-2 transition-transform">
+                    <span>Get Started</span>
+                    <ChevronRight className="w-4 h-4 ml-1" />
+                  </div>
+                </Link>
+              )
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Enhanced Themes Section */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-800">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+              Choose Your Theme
+            </h2>
+            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+              Immerse yourself in different typing environments designed to keep you engaged
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {themes.map((theme, idx) => (
+              <Link
+                key={theme.name}
+                to="/typing"
+                onClick={() => handleThemeStart(theme.theme)}
+                onMouseEnter={() => setActiveTheme(idx)}
+                onMouseLeave={() => setActiveTheme(null)}
+                className="group relative overflow-hidden rounded-2xl bg-white dark:bg-gray-800 shadow-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-300 border border-gray-200 dark:border-gray-700"
+              >
+                <div className={`absolute inset-0 bg-gradient-to-br ${theme.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
+                <div className="relative p-8">
+                  <div className={`inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r ${theme.color} rounded-2xl mb-6 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-lg`}>
+                    <theme.icon className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="text-2xl font-bold mb-3 text-gray-900 dark:text-white group-hover:text-white transition-colors">
+                    {theme.name}
+                  </h3>
+                  <p className="text-gray-600 dark:text-gray-300 group-hover:text-white/90 transition-colors mb-4">
+                    {theme.description}
+                  </p>
+                  <div className="flex items-center text-gray-500 group-hover:text-white font-semibold">
+                    <span>Try this theme</span>
+                    <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-2 transition-transform" />
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Enhanced Features Grid */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-gray-900">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+              Everything You Need
+            </h2>
+            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+              Comprehensive features to accelerate your typing improvement
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {features.map((feature, idx) => (
+              <div 
+                key={idx}
+                className="group bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-300 border border-gray-200 dark:border-gray-700"
+              >
+                <div className={`inline-flex items-center justify-center w-14 h-14 bg-${feature.color}-500 rounded-xl mb-6 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300`}>
+                  <feature.icon className="w-7 h-7 text-white" />
+                </div>
+                <h3 className="text-xl font-bold mb-3 text-gray-900 dark:text-white">
+                  {feature.title}
+                </h3>
+                <p className="text-gray-600 dark:text-gray-300">
+                  {feature.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Enhanced CTA Section */}
+      <section className="relative py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600" />
+        <div className="absolute inset-0 bg-black opacity-10" />
+        
+        <div className="relative max-w-4xl mx-auto text-center">
+          <div className="inline-flex items-center space-x-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full mb-8">
+            <Star className="w-4 h-4 text-white fill-current" />
+            <span className="text-sm font-medium text-white">Rated 4.9/5 by our users</span>
+          </div>
+          
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
+            Ready to Become a Typing Master?
+          </h2>
+          <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto leading-relaxed">
+            Join thousands of users who have improved their typing speed and accuracy with our platform
+          </p>
+          <Link
+            to="/typing"
+            className="group inline-flex items-center space-x-2 bg-white text-blue-600 px-10 py-5 rounded-xl font-bold hover:bg-gray-50 transform hover:scale-105 transition-all duration-200 shadow-2xl"
+          >
+            <Play className="w-6 h-6 group-hover:scale-110 transition-transform" />
+            <span>Start Your Journey</span>
+            <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </div>
+      </section>
+
+      {/* Custom CSS for animations */}
+      <style jsx>{`
+        @keyframes blob {
+          0%, 100% { transform: translate(0, 0) scale(1); }
+          33% { transform: translate(30px, -50px) scale(1.1); }
+          66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+        .animate-blob {
+          animation: blob 7s infinite;
+        }
+        .animation-delay-2000 {
+          animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+          animation-delay: 4s;
+        }
+      `}</style>
+    </div>
+  );
+};
+
+export default Homepage;
